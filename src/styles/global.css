@@ -1,0 +1,65 @@
+/* src/styles/global.css — the ONLY stylesheet in this project (CLAUDE.md §6.5) */
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #EFEDE3;
+  --color-ink: #17160F;
+  --color-paper: #F7F5EC;
+  --color-primary: #2C3A66;
+  --color-secondary: #C68A2E;
+  --color-success: #3C6B4A;
+  --color-alert: #B23A2E;
+  --color-line: #D8D4C6;
+
+  --font-display: "Archivo Variable", sans-serif;
+  --font-body: "Source Serif 4 Variable", serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+
+  --radius-card: 10px;     /* soft rounding — the "flat" concession */
+  --radius-control: 8px;
+
+  --shadow-rest: 4px 4px 0 0 #000000;
+  --shadow-hover: 6px 6px 0 0 #000000;
+  --shadow-pressed: 1px 1px 0 0 #000000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-canvas);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display headings use the expanded width axis of the Archivo variable font */
+.font-display {
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.01em;
+}
+
+/* Accessibility floor (CLAUDE.md §7.7): visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Respect prefers-reduced-motion: kill the lift/press translates and
+   framer-motion transforms; shadow state changes stay instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
